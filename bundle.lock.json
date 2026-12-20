@@ -48,7 +48,7 @@
     "scanner": {
       "repository": "https://github.com/junocash-tools/juno-scan.git",
       "repository_slug": "junocash-tools/juno-scan",
-      "revision": "055ed4a1cb20ac296b26c8fd2bc77e2b86be853d"
+      "revision": "9767a98e61bbe6926c33fdfc9530f3448502f5f3"
     },
     "addrgen": {
       "repository": "https://github.com/junocash-tools/juno-addrgen.git",

@@ -44,7 +44,7 @@ These settings identify local source builds and the documentation site. They are
 | `JUNOCASH_LINUX64_SHA256` | `7e83b8…04f11` | Verify the downloaded node archive |
 | `JUNO_ADDRGEN_REF` | `406466b378d44f36df5bbf4b25fc7a5df981bfb0` | Address-deriver source and version manifest |
 | `JUNO_ADDRGEN_REPO` | `junocash-tools/juno-addrgen` | Direct gateway-image build argument |
-| `JUNO_SCAN_REF` | `055ed4a1cb20ac296b26c8fd2bc77e2b86be853d` | Scanner commit recorded in the version manifest |
+| `JUNO_SCAN_REF` | `9767a98e61bbe6926c33fdfc9530f3448502f5f3` | Scanner commit recorded in the version manifest |
 | `JUNO_TXBUILD_REF` | `00029ea4d0478a3c4552b7ed271a00c3a7e9f426` | Planner source and version manifest |
 | `JUNO_TXBUILD_REPO` | `junocash-tools/juno-txbuild` | Direct planner-image build argument |
 | `JUNO_TXSIGN_REF` | `6cf89528244bbf3aa0345be2157ea43ed618a6b1` | Offline signer source and published image |
@@ -218,6 +218,8 @@ The appliance exposes the operational subset below in `.env`.
 Keep `auto` in production. The other witness modes are diagnostic controls. Disabling the shard cache preserves the subtree and legacy fallbacks but increases witness work.
 
 Readiness requires `JUNO_SCAN_CONFIRMATIONS` to be positive and exactly equal to `JUNO_GATEWAY_DEFAULT_CONFIRMATIONS`. It also requires scanner `ready=true`, `pending_spends_ready=true`, and scanner-reported lag equal to the lag independently derived from the gateway node tip and scanner height. The pending-spend attestation is emitted only after a successful mempool reconciliation for the current event epoch and exact scanner tip, so a restart or reorg cannot briefly expose stale note availability. This prevents deposit events and default balance reads from using different finality policies or inconsistent chain positions.
+
+The scanner keeps running while the node restarts or catches up. Until its first successful scan afterwards, it reports `degraded` and gateway readiness returns `scanner_not_ready`. Node restarts keep the scanner event epoch; restarting the scanner rotates it.
 
 Direct scanner deployments also support:
 

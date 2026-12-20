@@ -21,7 +21,7 @@ env:
   SBOM_GENERATOR_IMAGE: docker.io/docker/buildkit-syft-scanner:1.11.0@sha256:79e7b013cbec16bbb436f312819a49a4a57752b2270c1a9332ae1a10fcc82a68
   JUNO_SCAN_REPOSITORY: junocash-tools/juno-scan
   # Repin this one full SHA after each approved scanner release.
-  JUNO_SCAN_REF: 055ed4a1cb20ac296b26c8fd2bc77e2b86be853d
+  JUNO_SCAN_REF: 9767a98e61bbe6926c33fdfc9530f3448502f5f3
   JUNO_ADDRGEN_REPO: https://github.com/junocash-tools/juno-addrgen.git
   JUNO_ADDRGEN_REF: 406466b378d44f36df5bbf4b25fc7a5df981bfb0
   JUNO_TXBUILD_REPO: https://github.com/junocash-tools/juno-txbuild.git

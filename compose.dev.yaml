@@ -27,7 +27,7 @@ services:
         REVISION: ${JUNO_GATEWAY_REVISION:-local}
         BUILD_TIME: ${JUNO_GATEWAY_BUILD_TIME:-}
         COMPONENTS_JSON: >-
-          {"juno-addrgen":"${JUNO_ADDRGEN_REF:-406466b378d44f36df5bbf4b25fc7a5df981bfb0}","juno-scan":"${JUNO_SCAN_REF:-055ed4a1cb20ac296b26c8fd2bc77e2b86be853d}","juno-txbuild":"${JUNO_TXBUILD_REF:-00029ea4d0478a3c4552b7ed271a00c3a7e9f426}","juno-txsign":"${JUNO_TXSIGN_REF:-6cf89528244bbf3aa0345be2157ea43ed618a6b1}","junocashd":"v${JUNOCASH_VERSION:-0.9.13}"}
+          {"juno-addrgen":"${JUNO_ADDRGEN_REF:-406466b378d44f36df5bbf4b25fc7a5df981bfb0}","juno-scan":"${JUNO_SCAN_REF:-9767a98e61bbe6926c33fdfc9530f3448502f5f3}","juno-txbuild":"${JUNO_TXBUILD_REF:-00029ea4d0478a3c4552b7ed271a00c3a7e9f426}","juno-txsign":"${JUNO_TXSIGN_REF:-6cf89528244bbf3aa0345be2157ea43ed618a6b1}","junocashd":"v${JUNOCASH_VERSION:-0.9.13}"}
 
   txbuild:
     image: juno-exchange-gateway/txbuild:dev
