@@ -48,11 +48,11 @@
     "scanner": {
       "repository": "https://github.com/junocash-tools/juno-scan.git",
       "repository_slug": "junocash-tools/juno-scan",
-      "revision": "fcd02df03cf09b482f95be070b8fa9894d5c0222"
+      "revision": "9767a98e61bbe6926c33fdfc9530f3448502f5f3"
     },
     "addrgen": {
       "repository": "https://github.com/junocash-tools/juno-addrgen.git",
-      "revision": "4a2b3a361c7c1cc3e15891b0befb2eb3dfddb834"
+      "revision": "406466b378d44f36df5bbf4b25fc7a5df981bfb0"
     },
     "keys": {
       "repository": "https://github.com/junocash-tools/juno-keys.git",
@@ -60,11 +60,11 @@
     },
     "txbuild": {
       "repository": "https://github.com/junocash-tools/juno-txbuild.git",
-      "revision": "49c16f6b564286229e9e8e191db0037cf636c80a"
+      "revision": "00029ea4d0478a3c4552b7ed271a00c3a7e9f426"
     },
     "txsign": {
       "repository": "https://github.com/junocash-tools/juno-txsign.git",
-      "revision": "d33f925dc73ee929ac95073fdcd40a4f17dbb43d"
+      "revision": "6cf89528244bbf3aa0345be2157ea43ed618a6b1"
     }
   },
   "node_artifact": {
@@ -75,7 +75,7 @@
   },
   "toolchain_images": {
     "rust": "rust:1.86-bookworm@sha256:300ec56abce8cc9448ddea2172747d048ed902a3090e6b57babb2bf19f754081",
-    "golang": "golang:1.24-bookworm@sha256:1a6d4452c65dea36aac2e2d606b01b4a029ec90cc1ae53890540ce6173ea77ac"
+    "golang": "golang:1.26.12-bookworm@sha256:3b99e9aac875be108f84977411858dff8155b1ee26f154a4c025139f7b3353ff"
   },
   "runtime_base_images": {
     "debian": "debian:bookworm-slim@sha256:7b140f374b289a7c2befc338f42ebe6441b7ea838a042bbd5acbfca6ec875818",
