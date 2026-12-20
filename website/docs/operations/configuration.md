@@ -219,7 +219,7 @@ Keep `auto` in production. The other witness modes are diagnostic controls. Disa
 
 Readiness requires `JUNO_SCAN_CONFIRMATIONS` to be positive and exactly equal to `JUNO_GATEWAY_DEFAULT_CONFIRMATIONS`. It also requires scanner `ready=true`, `pending_spends_ready=true`, and scanner-reported lag equal to the lag independently derived from the gateway node tip and scanner height. The pending-spend attestation is emitted only after a successful mempool reconciliation for the current event epoch and exact scanner tip, so a restart or reorg cannot briefly expose stale note availability. This prevents deposit events and default balance reads from using different finality policies or inconsistent chain positions.
 
-The scanner keeps running while the node restarts or catches up. Until its first successful scan afterwards, it reports `degraded` and gateway readiness returns `scanner_not_ready`. Node restarts keep the scanner event epoch; restarting the scanner rotates it.
+The scanner keeps running while the node restarts or catches up and reports `degraded` until its first successful scan afterwards. Gateway readiness stays closed throughout: `node_not_ready` while the node is unreachable or in initial block download, then `scanner_not_ready` until the scanner completes its first post-recovery scan and pending-spend refresh. Node restarts keep the scanner event epoch; restarting the scanner rotates it.
 
 Direct scanner deployments also support:
 
@@ -242,7 +242,7 @@ Direct scanner deployments also support:
 
 Broker and MySQL drivers require tagged scanner builds and are not part of the polling-only appliance contract.
 
-Postgres DSNs are parsed exactly like libpq: userinfo ends at the first `@`, a backslash escapes the next character in keyword/value strings, the last duplicate parameter wins, and IPv6 hosts must be bracketed. Pass the password through `PGPASSWORD`, as the appliance does, or percent-encode it. Over TLS the scanner uses `SCRAM-SHA-256-PLUS` under the default `channel_binding=prefer` and re-reads `sslcert` and `sslkey` on every handshake, so keep those files readable while it runs.
+Postgres DSNs are parsed exactly like libpq: userinfo ends at the first `@`, a backslash escapes the next character in keyword/value strings, the last duplicate parameter wins, and IPv6 hosts in `postgres://` URIs must be bracketed (keyword/value `host=` and `PGHOST` take the bare address). Pass the password through `PGPASSWORD`, as the appliance does, or percent-encode it. Over TLS the scanner uses `SCRAM-SHA-256-PLUS` under the default `channel_binding=prefer` and re-reads `sslcert` and `sslkey` on every handshake, so keep those files readable while it runs.
 
 Gateway and scanner reject `http` and `https` URLs with unbracketed IPv6 hosts. Write `http://[::1]:8232`, not `http://::1:8232`, in `JUNO_GATEWAY_NODE_RPC_URL`, `JUNO_GATEWAY_SCANNER_URL`, and `JUNO_SCAN_RPC_URL`.
 
