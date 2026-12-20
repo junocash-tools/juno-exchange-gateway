@@ -37,6 +37,9 @@ jobs:
       - name: Validate Compose
         run: ./scripts/check-compose
 
+      - name: Validate release contracts
+        run: make test-release-contract
+
   docs:
     runs-on: ubuntu-latest
     steps:
