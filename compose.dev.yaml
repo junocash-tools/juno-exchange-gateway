@@ -20,14 +20,14 @@ services:
       context: .
       dockerfile: docker/gateway/Dockerfile
       args:
-        JUNO_ADDRGEN_REF: ${JUNO_ADDRGEN_REF:-4a2b3a361c7c1cc3e15891b0befb2eb3dfddb834}
+        JUNO_ADDRGEN_REF: ${JUNO_ADDRGEN_REF:-406466b378d44f36df5bbf4b25fc7a5df981bfb0}
         JUNO_TXBUILD_REPO: ${JUNO_TXBUILD_REPO:-https://github.com/junocash-tools/juno-txbuild.git}
-        JUNO_TXBUILD_REF: ${JUNO_TXBUILD_REF:-49c16f6b564286229e9e8e191db0037cf636c80a}
+        JUNO_TXBUILD_REF: ${JUNO_TXBUILD_REF:-00029ea4d0478a3c4552b7ed271a00c3a7e9f426}
         VERSION: ${JUNO_GATEWAY_VERSION:-dev}
         REVISION: ${JUNO_GATEWAY_REVISION:-local}
         BUILD_TIME: ${JUNO_GATEWAY_BUILD_TIME:-}
         COMPONENTS_JSON: >-
-          {"juno-addrgen":"${JUNO_ADDRGEN_REF:-4a2b3a361c7c1cc3e15891b0befb2eb3dfddb834}","juno-scan":"${JUNO_SCAN_REF:-fcd02df03cf09b482f95be070b8fa9894d5c0222}","juno-txbuild":"${JUNO_TXBUILD_REF:-49c16f6b564286229e9e8e191db0037cf636c80a}","juno-txsign":"${JUNO_TXSIGN_REF:-d33f925dc73ee929ac95073fdcd40a4f17dbb43d}","junocashd":"v${JUNOCASH_VERSION:-0.9.13}"}
+          {"juno-addrgen":"${JUNO_ADDRGEN_REF:-406466b378d44f36df5bbf4b25fc7a5df981bfb0}","juno-scan":"${JUNO_SCAN_REF:-055ed4a1cb20ac296b26c8fd2bc77e2b86be853d}","juno-txbuild":"${JUNO_TXBUILD_REF:-00029ea4d0478a3c4552b7ed271a00c3a7e9f426}","juno-txsign":"${JUNO_TXSIGN_REF:-6cf89528244bbf3aa0345be2157ea43ed618a6b1}","junocashd":"v${JUNOCASH_VERSION:-0.9.13}"}
 
   txbuild:
     image: juno-exchange-gateway/txbuild:dev
@@ -36,7 +36,7 @@ services:
       dockerfile: docker/txbuild/Dockerfile
       args:
         JUNO_TXBUILD_REPO: ${JUNO_TXBUILD_REPO:-https://github.com/junocash-tools/juno-txbuild.git}
-        JUNO_TXBUILD_REF: ${JUNO_TXBUILD_REF:-49c16f6b564286229e9e8e191db0037cf636c80a}
+        JUNO_TXBUILD_REF: ${JUNO_TXBUILD_REF:-00029ea4d0478a3c4552b7ed271a00c3a7e9f426}
 
   txsign:
     profiles: ["automation"]
@@ -46,4 +46,4 @@ services:
       dockerfile: docker/txsign/Dockerfile
       args:
         JUNO_TXSIGN_REPO: ${JUNO_TXSIGN_REPO:-https://github.com/junocash-tools/juno-txsign.git}
-        JUNO_TXSIGN_REF: ${JUNO_TXSIGN_REF:-d33f925dc73ee929ac95073fdcd40a4f17dbb43d}
+        JUNO_TXSIGN_REF: ${JUNO_TXSIGN_REF:-6cf89528244bbf3aa0345be2157ea43ed618a6b1}

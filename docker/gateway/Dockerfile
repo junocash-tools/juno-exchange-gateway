@@ -1,7 +1,7 @@
 FROM rust:1.86-bookworm@sha256:300ec56abce8cc9448ddea2172747d048ed902a3090e6b57babb2bf19f754081 AS addrgen-rust
 
 ARG JUNO_ADDRGEN_REPO=https://github.com/junocash-tools/juno-addrgen.git
-ARG JUNO_ADDRGEN_REF=4a2b3a361c7c1cc3e15891b0befb2eb3dfddb834
+ARG JUNO_ADDRGEN_REF=406466b378d44f36df5bbf4b25fc7a5df981bfb0
 
 RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates git \
   && rm -rf /var/lib/apt/lists/*
@@ -9,7 +9,7 @@ WORKDIR /src
 RUN git clone "${JUNO_ADDRGEN_REPO}" . && git checkout --detach "${JUNO_ADDRGEN_REF}"
 RUN cargo build --locked --release --manifest-path rust/addrgen/Cargo.toml
 
-FROM golang:1.24-bookworm@sha256:1a6d4452c65dea36aac2e2d606b01b4a029ec90cc1ae53890540ce6173ea77ac AS addrgen-go
+FROM golang:1.26.12-bookworm@sha256:3b99e9aac875be108f84977411858dff8155b1ee26f154a4c025139f7b3353ff AS addrgen-go
 
 RUN apt-get update && apt-get install -y --no-install-recommends build-essential \
   && rm -rf /var/lib/apt/lists/*
@@ -20,7 +20,7 @@ RUN go build -trimpath -ldflags "-s -w" -o /out/juno-addrgen ./cmd/juno-addrgen
 FROM rust:1.86-bookworm@sha256:300ec56abce8cc9448ddea2172747d048ed902a3090e6b57babb2bf19f754081 AS txbuild-rust
 
 ARG JUNO_TXBUILD_REPO=https://github.com/junocash-tools/juno-txbuild.git
-ARG JUNO_TXBUILD_REF=49c16f6b564286229e9e8e191db0037cf636c80a
+ARG JUNO_TXBUILD_REF=00029ea4d0478a3c4552b7ed271a00c3a7e9f426
 
 RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates git \
   && rm -rf /var/lib/apt/lists/*
@@ -28,7 +28,7 @@ WORKDIR /src
 RUN git clone "${JUNO_TXBUILD_REPO}" . && git checkout --detach "${JUNO_TXBUILD_REF}"
 RUN cargo build --locked --release --manifest-path rust/txbuild/Cargo.toml
 
-FROM golang:1.24-bookworm@sha256:1a6d4452c65dea36aac2e2d606b01b4a029ec90cc1ae53890540ce6173ea77ac AS txbuild-go
+FROM golang:1.26.12-bookworm@sha256:3b99e9aac875be108f84977411858dff8155b1ee26f154a4c025139f7b3353ff AS txbuild-go
 
 RUN apt-get update && apt-get install -y --no-install-recommends build-essential \
   && rm -rf /var/lib/apt/lists/*
@@ -37,7 +37,7 @@ COPY --from=txbuild-rust /src /src
 RUN GOWORK=off go mod download
 RUN GOWORK=off go build -trimpath -ldflags "-s -w" -o /out/juno-txbuild ./cmd/juno-txbuild
 
-FROM golang:1.24-bookworm@sha256:1a6d4452c65dea36aac2e2d606b01b4a029ec90cc1ae53890540ce6173ea77ac AS gateway-build
+FROM golang:1.26.12-bookworm@sha256:3b99e9aac875be108f84977411858dff8155b1ee26f154a4c025139f7b3353ff AS gateway-build
 
 ARG VERSION=dev
 ARG REVISION=unknown

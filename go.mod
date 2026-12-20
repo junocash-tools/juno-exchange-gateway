@@ -1,6 +1,6 @@
 module github.com/junocash-tools/juno-exchange-gateway
 
-go 1.24.0
+go 1.26.12
 
 require modernc.org/sqlite v1.42.2
 

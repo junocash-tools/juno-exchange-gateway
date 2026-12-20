@@ -1,7 +1,7 @@
 FROM rust:1.86-bookworm@sha256:300ec56abce8cc9448ddea2172747d048ed902a3090e6b57babb2bf19f754081 AS rust-build
 
 ARG JUNO_TXSIGN_REPO=https://github.com/junocash-tools/juno-txsign.git
-ARG JUNO_TXSIGN_REF=d33f925dc73ee929ac95073fdcd40a4f17dbb43d
+ARG JUNO_TXSIGN_REF=6cf89528244bbf3aa0345be2157ea43ed618a6b1
 
 RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates git \
   && rm -rf /var/lib/apt/lists/*
@@ -10,7 +10,7 @@ RUN git clone "${JUNO_TXSIGN_REPO}" . && git checkout --detach "${JUNO_TXSIGN_RE
 RUN cargo build --locked --release --manifest-path rust/juno-tx/Cargo.toml \
   && cargo build --locked --release --manifest-path rust/witness/Cargo.toml
 
-FROM golang:1.24-bookworm@sha256:1a6d4452c65dea36aac2e2d606b01b4a029ec90cc1ae53890540ce6173ea77ac AS go-build
+FROM golang:1.26.12-bookworm@sha256:3b99e9aac875be108f84977411858dff8155b1ee26f154a4c025139f7b3353ff AS go-build
 
 RUN apt-get update && apt-get install -y --no-install-recommends build-essential \
   && rm -rf /var/lib/apt/lists/*

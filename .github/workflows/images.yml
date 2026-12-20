@@ -21,13 +21,13 @@ env:
   SBOM_GENERATOR_IMAGE: docker.io/docker/buildkit-syft-scanner:1.11.0@sha256:79e7b013cbec16bbb436f312819a49a4a57752b2270c1a9332ae1a10fcc82a68
   JUNO_SCAN_REPOSITORY: junocash-tools/juno-scan
   # Repin this one full SHA after each approved scanner release.
-  JUNO_SCAN_REF: fcd02df03cf09b482f95be070b8fa9894d5c0222
+  JUNO_SCAN_REF: 055ed4a1cb20ac296b26c8fd2bc77e2b86be853d
   JUNO_ADDRGEN_REPO: https://github.com/junocash-tools/juno-addrgen.git
-  JUNO_ADDRGEN_REF: 4a2b3a361c7c1cc3e15891b0befb2eb3dfddb834
+  JUNO_ADDRGEN_REF: 406466b378d44f36df5bbf4b25fc7a5df981bfb0
   JUNO_TXBUILD_REPO: https://github.com/junocash-tools/juno-txbuild.git
-  JUNO_TXBUILD_REF: 49c16f6b564286229e9e8e191db0037cf636c80a
+  JUNO_TXBUILD_REF: 00029ea4d0478a3c4552b7ed271a00c3a7e9f426
   JUNO_TXSIGN_REPO: https://github.com/junocash-tools/juno-txsign.git
-  JUNO_TXSIGN_REF: d33f925dc73ee929ac95073fdcd40a4f17dbb43d
+  JUNO_TXSIGN_REF: 6cf89528244bbf3aa0345be2157ea43ed618a6b1
   JUNOCASH_VERSION: 0.9.13
   JUNOCASH_LINUX64_SHA256: 7e83b8c888344f33129ece2160d8b6434bc91ffb9cd992665aadd2c02c904f11
 

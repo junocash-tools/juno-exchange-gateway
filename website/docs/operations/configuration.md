@@ -42,12 +42,12 @@ These settings identify local source builds and the documentation site. They are
 | --- | --- | --- |
 | `JUNOCASH_VERSION` | `0.9.13` | Node release downloaded by the development image |
 | `JUNOCASH_LINUX64_SHA256` | `7e83b8…04f11` | Verify the downloaded node archive |
-| `JUNO_ADDRGEN_REF` | `4a2b3a361c7c1cc3e15891b0befb2eb3dfddb834` | Address-deriver source and version manifest |
+| `JUNO_ADDRGEN_REF` | `406466b378d44f36df5bbf4b25fc7a5df981bfb0` | Address-deriver source and version manifest |
 | `JUNO_ADDRGEN_REPO` | `junocash-tools/juno-addrgen` | Direct gateway-image build argument |
-| `JUNO_SCAN_REF` | `fcd02df03cf09b482f95be070b8fa9894d5c0222` | Scanner commit recorded in the version manifest |
-| `JUNO_TXBUILD_REF` | `49c16f6b564286229e9e8e191db0037cf636c80a` | Planner source and version manifest |
+| `JUNO_SCAN_REF` | `055ed4a1cb20ac296b26c8fd2bc77e2b86be853d` | Scanner commit recorded in the version manifest |
+| `JUNO_TXBUILD_REF` | `00029ea4d0478a3c4552b7ed271a00c3a7e9f426` | Planner source and version manifest |
 | `JUNO_TXBUILD_REPO` | `junocash-tools/juno-txbuild` | Direct planner-image build argument |
-| `JUNO_TXSIGN_REF` | `d33f925dc73ee929ac95073fdcd40a4f17dbb43d` | Offline signer source and published image |
+| `JUNO_TXSIGN_REF` | `6cf89528244bbf3aa0345be2157ea43ed618a6b1` | Offline signer source and published image |
 | `JUNO_TXSIGN_REPO` | `junocash-tools/juno-txsign` | Offline signer-image build argument |
 | `JUNO_GATEWAY_VERSION` | `dev` | Gateway version recorded in the binary |
 | `JUNO_GATEWAY_REVISION` | `local` | Gateway commit recorded in the binary |
@@ -239,6 +239,10 @@ Direct scanner deployments also support:
 | `JUNO_SCAN_BROKER_BATCH_SIZE` | `1000` | Outbox batch, maximum 5000 |
 
 Broker and MySQL drivers require tagged scanner builds and are not part of the polling-only appliance contract.
+
+Postgres DSNs are parsed exactly like libpq: userinfo ends at the first `@`, a backslash escapes the next character in keyword/value strings, the last duplicate parameter wins, and IPv6 hosts must be bracketed. Pass the password through `PGPASSWORD`, as the appliance does, or percent-encode it. Over TLS the scanner uses `SCRAM-SHA-256-PLUS` under the default `channel_binding=prefer` and re-reads `sslcert` and `sslkey` on every handshake, so keep those files readable while it runs.
+
+Gateway and scanner reject `http` and `https` URLs with unbracketed IPv6 hosts. Write `http://[::1]:8232`, not `http://::1:8232`, in `JUNO_GATEWAY_NODE_RPC_URL`, `JUNO_GATEWAY_SCANNER_URL`, and `JUNO_SCAN_RPC_URL`.
 
 ## Wallet file
 
